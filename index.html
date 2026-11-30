@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mirchi Love Radio – 104.2 FM Pune</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="radio-chassis" aria-label="Mirchi Love Radio 104.2 FM Retro Tuner">
+    
+    <!-- Top Brand & Status Header -->
+    <header class="radio-header">
+      <div class="brand-badge">
+        <span class="brand-main">MIRCHI LOVE</span>
+        <span class="brand-sub">104.2 FM • PUNE</span>
+      </div>
+      <div class="status-indicator">
+        <span class="led-dot" id="status-led" aria-hidden="true"></span>
+        <span class="status-text" id="status-text">STANDBY</span>
+      </div>
+    </header>
+
+    <!-- Backlit Glass Frequency Dial & Visualizer -->
+    <section class="dial-window" aria-label="FM Frequency Dial and Audio Visualizer">
+      <div class="frequency-scale">
+        <span>88</span>
+        <span>92</span>
+        <span>96</span>
+        <span>100</span>
+        <span class="active-freq">104.2</span>
+        <span>108 MHz</span>
+      </div>
+
+      <div class="dial-track">
+        <div class="tuning-needle" aria-hidden="true"></div>
+      </div>
+
+      <canvas id="visualizer" width="400" height="60" aria-label="Live Audio Frequency Visualizer"></canvas>
+    </section>
+
+    <!-- Tactile Controls & Speaker Grille -->
+    <section class="control-deck">
+      <div class="speaker-grille" aria-hidden="true"></div>
+
+      <div class="controls-panel">
+        <button type="button" id="power-btn" class="retro-btn" aria-pressed="false">
+          <span class="btn-label">POWER / PLAY</span>
+        </button>
+
+        <div class="volume-control">
+          <label for="volume-slider">VOLUME</label>
+          <input 
+            type="range" 
+            id="volume-slider" 
+            min="0" 
+            max="1" 
+            step="0.01" 
+            value="0.8" 
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden HTML5 Audio Element -->
+    <audio 
+      id="radio-stream" 
+      src="https://drive.uber.radio/uber/bollywoodlove/icecast.audio" 
+      preload="none" 
+      crossorigin="anonymous">
+    </audio>
+
+  </main>
+
+  <script src="js/scipt.js"></script>
+</body>
+</html>
