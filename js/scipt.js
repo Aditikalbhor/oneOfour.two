@@ -1,4 +1,50 @@
 const STREAM_URL = 'https://drive.uber.radio/uber/bollywoodlove/icecast.audio';
+const radioChannel = new BroadcastChannel('mirchi-love-104-2');
+let isPrimaryTab = true;
+
+function showDuplicateTabNotice() {
+  isPrimaryTab = false;
+  if (typeof stopStream === 'function') {
+    stopStream();
+  }
+  document.body.innerHTML = `
+    <main class="radio-chassis" style="text-align: center; gap: 1rem;">
+      <div class="brand-badge">
+        <span class="brand-main">MIRCHI LOVE</span>
+        <span class="brand-sub">104.2 FM • PUNE</span>
+      </div>
+      <p style="line-height: 1.5; color: #f5deb3;">
+        Mirchi Love 104.2 FM is already open in another browser tab.
+      </p>
+      <p style="font-size: 0.85rem; color: #b8a99a;">
+        Switch to your existing tab to avoid playing two streams at once, or click below to take over playback here.
+      </p>
+      <button type="button" id="takeover-btn" class="retro-btn">
+        USE THIS TAB INSTEAD
+      </button>
+    </main>
+  `;
+
+  document.getElementById('takeover-btn').addEventListener('click', () => {
+    radioChannel.postMessage({ type: 'TAKEOVER' });
+    window.location.reload();
+  });
+}
+
+radioChannel.addEventListener('message', (event) => {
+  const { type } = event.data || {};
+
+  if (type === 'PING' && isPrimaryTab) {
+    radioChannel.postMessage({ type: 'PONG' });
+  } else if (type === 'PONG' && isPrimaryTab) {
+    window.close();
+    showDuplicateTabNotice();
+  } else if (type === 'TAKEOVER' && isPrimaryTab) {
+    showDuplicateTabNotice();
+  }
+});
+
+radioChannel.postMessage({ type: 'PING' });
 
 const audioElement = document.getElementById('radio-stream');
 const powerBtn = document.getElementById('power-btn');
