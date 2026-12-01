@@ -96,6 +96,10 @@ function syncButtonState(playing) {
 
 function initAudioVisualizer() {
   try {
+    if (!audioElement.crossOrigin) {
+      return;
+    }
+
     if (!audioCtx) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AudioContextClass();
