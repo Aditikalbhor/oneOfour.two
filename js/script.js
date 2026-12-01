@@ -143,24 +143,33 @@ function drawIdleScale() {
 }
 
 function renderVisualizer() {
-  if (!isPlaying || !analyser || !frequencyData) {
+  if (!isPlaying) {
     drawIdleScale();
     return;
   }
-
-  analyser.getByteFrequencyData(frequencyData);
 
   const { width, height } = canvas;
   canvasCtx.clearRect(0, 0, width, height);
 
   const barCount = 32;
-  const step = Math.max(1, Math.floor(frequencyData.length / barCount));
   const gap = 3;
   const barWidth = Math.max(2, (width - gap * (barCount - 1)) / barCount);
 
+  if (analyser && frequencyData) {
+    analyser.getByteFrequencyData(frequencyData);
+  }
+
+  const step = frequencyData ? Math.max(1, Math.floor(frequencyData.length / barCount)) : 1;
+  const now = performance.now() * 0.006;
+
   for (let i = 0; i < barCount; i++) {
-    const binValue = frequencyData[i * step] || 0;
-    const normalized = binValue / 255;
+    let normalized;
+    if (analyser && frequencyData) {
+      normalized = (frequencyData[i * step] || 0) / 255;
+    } else {
+      normalized = 0.25 + 0.55 * Math.abs(Math.sin(now + i * 0.35));
+    }
+
     const barHeight = Math.max(4, Math.round(normalized * (height - 6)));
     const x = i * (barWidth + gap);
     const y = height - barHeight;
