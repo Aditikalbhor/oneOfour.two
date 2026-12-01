@@ -28,7 +28,6 @@ body {
   padding: 1rem;
 }
 
-/* Outer Wooden Radio Casing */
 .radio-chassis {
   width: min(94vw, 620px);
   background: linear-gradient(145deg, var(--wood-mid), var(--wood-dark));
@@ -43,7 +42,6 @@ body {
   gap: 1.25rem;
 }
 
-/* Top Brand & Status LED */
 .radio-header {
   display: flex;
   justify-content: space-between;
@@ -109,9 +107,8 @@ body {
   letter-spacing: 1px;
 }
 
-/* Backlit Glass Tuning Dial */
 .dial-window {
-  background: radial-gradient(circle at 81% 35%, rgba(255, 179, 71, 0.22), var(--dial-bg) 70%);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 179, 71, 0.2), var(--dial-bg) 75%);
   border: 4px solid #141210;
   border-radius: 10px;
   padding: 1rem 1.25rem;
@@ -162,6 +159,7 @@ body {
   background: var(--needle-red);
   box-shadow: 0 0 8px var(--needle-red);
   border-radius: 2px;
+  transition: left 0.45s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 #visualizer {
@@ -172,7 +170,6 @@ body {
   border: 1px solid rgba(255, 179, 71, 0.2);
 }
 
-/* Bottom Speaker & Tactile Controls */
 .control-deck {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -185,7 +182,7 @@ body {
 }
 
 .speaker-grille {
-  height: 110px;
+  height: 125px;
   border-radius: 8px;
   background-color: #141210;
   background-image: radial-gradient(#38322e 1.5px, transparent 1.5px);
@@ -197,7 +194,34 @@ body {
 .controls-panel {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 0.9rem;
+}
+
+.preset-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.preset-btn {
+  background: #141210;
+  color: #b8a99a;
+  border: 1px solid #3a3532;
+  border-bottom: 3px solid #0b0a09;
+  border-radius: 5px;
+  padding: 0.45rem 0.35rem;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.preset-btn.active-preset {
+  color: var(--dial-glow);
+  border-color: var(--dial-glow);
+  box-shadow: 0 0 8px rgba(255, 179, 71, 0.25);
 }
 
 .retro-btn {
@@ -206,7 +230,7 @@ body {
   border: none;
   border-bottom: 4px solid #7d776e;
   border-radius: 6px;
-  padding: 0.75rem 1rem;
+  padding: 0.7rem 1rem;
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: bold;
@@ -262,7 +286,6 @@ input[type="range"]::-webkit-slider-thumb {
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
 }
 
-/* Mobile Responsiveness */
 @media (max-width: 520px) {
   .control-deck {
     grid-template-columns: 1fr;
