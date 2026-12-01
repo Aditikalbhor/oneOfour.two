@@ -95,25 +95,29 @@ function syncButtonState(playing) {
 }
 
 function initAudioVisualizer() {
-  if (!audioCtx) {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    audioCtx = new AudioContextClass();
-  }
+  try {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+    }
 
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
 
-  if (!sourceNode) {
-    sourceNode = audioCtx.createMediaElementSource(audioElement);
-    analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 128;
-    analyser.smoothingTimeConstant = 0.82;
+    if (!sourceNode) {
+      sourceNode = audioCtx.createMediaElementSource(audioElement);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      analyser.smoothingTimeConstant = 0.82;
 
-    sourceNode.connect(analyser);
-    analyser.connect(audioCtx.destination);
+      sourceNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
 
-    frequencyData = new Uint8Array(analyser.frequencyBinCount);
+      frequencyData = new Uint8Array(analyser.frequencyBinCount);
+    }
+  } catch (err) {
+    console.warn('Visualizer bypassed for cross-origin stream:', err);
   }
 }
 
