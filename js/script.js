@@ -96,10 +96,6 @@ function syncButtonState(playing) {
 
 function initAudioVisualizer() {
   try {
-    if (!audioElement.crossOrigin) {
-      return;
-    }
-
     if (!audioCtx) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AudioContextClass();
@@ -121,8 +117,43 @@ function initAudioVisualizer() {
       frequencyData = new Uint8Array(analyser.frequencyBinCount);
     }
   } catch (err) {
-    console.warn('Visualizer bypassed for cross-origin stream:', err);
+    console.warn('Visualizer could not hook stream:', err);
   }
+}
+
+function renderVisualizer() {
+  if (!isPlaying || !analyser || !frequencyData) {
+    drawIdleScale();
+    return;
+  }
+
+  analyser.getByteFrequencyData(frequencyData);
+
+  const { width, height } = canvas;
+  canvasCtx.clearRect(0, 0, width, height);
+
+  const barCount = 32;
+  const step = Math.max(1, Math.floor(frequencyData.length / barCount));
+  const gap = 3;
+  const barWidth = Math.max(2, (width - gap * (barCount - 1)) / barCount);
+
+  for (let i = 0; i < barCount; i++) {
+    const binValue = frequencyData[i * step] || 0;
+    const normalized = binValue / 255;
+    const barHeight = Math.max(4, Math.round(normalized * (height - 6)));
+    const x = i * (barWidth + gap);
+    const y = height - barHeight;
+
+    const gradient = canvasCtx.createLinearGradient(0, height, 0, 0);
+    gradient.addColorStop(0, '#c86d19');
+    gradient.addColorStop(0.65, '#ffb347');
+    gradient.addColorStop(1, '#ffe5a3');
+
+    canvasCtx.fillStyle = gradient;
+    canvasCtx.fillRect(x, y, barWidth, barHeight);
+  }
+
+  animationId = requestAnimationFrame(renderVisualizer);
 }
 
 function drawIdleScale() {
