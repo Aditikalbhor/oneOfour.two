@@ -4,7 +4,7 @@ const STATIONS = {
     freqLabel: '95.0 FM • PUNE',
     shortFreq: '95.0',
     needlePos: '35%',
-    url: 'https://stream.zeno.fm/dbbfa23082zuv'
+    url: 'https://stream.zeno.fm/r2gn1pgm4qruv'
   },
   mirchi: {
     name: 'MIRCHI LOVE',
