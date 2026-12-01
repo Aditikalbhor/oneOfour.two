@@ -5,7 +5,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' https://drive.uber.radio https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com; connect-src 'self' https://drive.uber.radio https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' https://a10.asurahosting.com:9030 https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com; connect-src 'self' https://a10.asurahosting.com:9030 https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Frame-Options",

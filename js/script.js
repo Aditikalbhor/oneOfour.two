@@ -11,7 +11,7 @@ const STATIONS = {
     freqLabel: '104.2 FM • PUNE',
     shortFreq: '104.2',
     needlePos: '81%',
-    url: 'https://drive.uber.radio/uber/bollywoodlove/icecast.audio'
+    url: 'https://a10.asurahosting.com:9030/radio.mp3'
   }
 };
 
