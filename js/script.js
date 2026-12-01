@@ -4,7 +4,7 @@ const STATIONS = {
     freqLabel: '95.0 FM • PUNE',
     shortFreq: '95.0',
     needlePos: '35%',
-    url: 'https://radioindia.net/radio/sc-bb/icecast.audio'
+    url: 'https://stream.zeno.fm/dbstwo3dvhhtv'
   },
   mirchi: {
     name: 'MIRCHI LOVE',
